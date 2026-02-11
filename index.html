@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticketmaster</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Buscador de Artistas</h1>
+        <p>Descubre info sobre tus artistas favoritos</p>
+    </header>
+
+    <main>
+        <section class="seccion-busqueda">
+            <div class="caja-busqueda">
+                <input 
+                    type="text" 
+                    id="campo-busqueda" 
+                    placeholder="Escribe el nombre de un artista (ej: Coldplay, Shakira...)"
+                    onkeypress="if(event.key === 'Enter') buscarArtistas()"
+                >
+                <button onclick="buscarArtistas()">Buscar</button>
+            </div>
+        </section>
+
+        <section id="contenedor-artistas" class="contenedor-artistas">
+        </section>
+
+        <div id="sin-resultados" class="sin-resultados" style="display: none;">
+            <p>No se encontraron artistas con ese nombre</p>
+            <p>Intenta con otro nombre</p>
+        </div>
+    </main>
+
+    <div id="ventana-detalles" class="ventana-emergente" style="display: none;">
+        <div class="contenido-ventana">
+            <span class="cerrar" onclick="cerrarVentana()">&times;</span>
+            <div id="info-artista">
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
